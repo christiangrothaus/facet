@@ -1,0 +1,139 @@
+/* Color tokens, which the theme (theme.ts) references. An app has to import this file once. */
+
+/* Dark palette (default). The light palette below follows prefers-color-scheme. */
+:root {
+  --neutral-0: hsl(330 0% 4%);
+  --neutral-10: hsl(330 0% 12%);
+  --neutral-20: hsl(330 0% 20%);
+  --neutral-30: hsl(330 0% 30%);
+  --neutral-40: hsl(330 0% 40%);
+  --neutral-50: hsl(330 0% 50%);
+  --neutral-60: hsl(330 0% 62%);
+  --neutral-70: hsl(330 0% 74%);
+  --neutral-80: hsl(330 0% 86%);
+  --neutral-90: hsl(330 0% 97%);
+
+  --accent-20: hsl(205 100% 20%);
+  --accent-30: hsl(205 95% 30%);
+  --accent-40: hsl(205 90% 40%);
+  --accent-50: hsl(205 90% 50%);
+  --accent-60: hsl(205 90% 60%);
+  --accent-70: hsl(205 95% 70%);
+  --accent-80: hsl(205 100% 80%);
+
+  --success-20: hsl(110 90% 20%);
+  --success-30: hsl(110 85% 30%);
+  --success-40: hsl(110 80% 40%);
+  --success-50: hsl(110 80% 50%);
+  --success-60: hsl(110 80% 60%);
+  --success-70: hsl(110 85% 70%);
+  --success-80: hsl(110 90% 80%);
+
+  --danger-20: hsl(355 100% 20%);
+  --danger-30: hsl(355 95% 30%);
+  --danger-40: hsl(355 90% 40%);
+  --danger-50: hsl(355 90% 50%);
+  --danger-60: hsl(355 90% 62%);
+  --danger-70: hsl(355 95% 70%);
+  --danger-80: hsl(355 100% 80%);
+
+  --warning-20: hsl(50 100% 20%);
+  --warning-30: hsl(50 95% 30%);
+  --warning-40: hsl(50 90% 40%);
+  --warning-50: hsl(50 90% 50%);
+  --warning-60: hsl(50 90% 60%);
+  --warning-70: hsl(50 95% 70%);
+  --warning-80: hsl(50 100% 80%);
+
+  /* Semantic: content on filled buttons/badges (on-accent/on-danger), on filled controls (on-fill), and drop shadows */
+  --on-accent: hsl(0 0% 100%);
+  --on-danger: hsl(0 0% 100%);
+  --on-fill: var(--neutral-80);
+  --shadow-color: var(--neutral-0);
+
+  /* Semantic: quiet text (placeholders, units, hints), at least 4.5:1 on neutral 0/10 and wells */
+  --text-muted: var(--neutral-60);
+
+  /* Semantic: dividers/section outlines (border-subtle) and control/card outlines (border) */
+  --border-subtle: var(--neutral-10);
+  --border: var(--neutral-20);
+  /* Semantic: outline of unchecked boxes and tracks, whose edge is all that shows them */
+  --control-outline: var(--neutral-50);
+
+  /* Semantic: recessed control background (control-well) and the light top edge of raised controls */
+  --control-well: hsl(330 0% 7%);
+  --control-highlight: hsl(0 0% 100% / 0.08);
+  /* Outline around the slider thumb's light ring; not needed on the dark palette, where the ring stands out */
+  --slider-thumb-outline: transparent;
+}
+
+/*
+ * Light palette. Hand-tuned rather than mirrored, because some steps play the same role in both themes:
+ * - neutral 0-30 are surfaces/borders and 40-90 are text, so 40+ must read on a light background
+ * - surface steps are spaced wider than in dark mode: equal contrast ratios look much flatter at the
+ *   light end, and 40 stays dark enough for ~4.5:1 on neutral-10 (inputs, cards)
+ * - borders get their own darker tokens, since a neutral-10 line on neutral-0 practically vanishes
+ * - for colors, 20 is a pale tint background; 30 is the hover/border shade of a 40 fill; 40 is the main
+ *   fill and is also used as text, so it stays dark enough for ~4.5:1 on white; 50+ are text shades
+ */
+@media (prefers-color-scheme: light) {
+  :root {
+    --neutral-0: hsl(330 0% 98%);
+    --neutral-10: hsl(330 0% 91%);
+    --neutral-20: hsl(330 0% 81%);
+    --neutral-30: hsl(330 0% 69%);
+    --neutral-40: hsl(330 0% 40%);
+    --neutral-50: hsl(330 0% 32%);
+    --neutral-60: hsl(330 0% 25%);
+    --neutral-70: hsl(330 0% 18%);
+    --neutral-80: hsl(330 0% 10%);
+    --neutral-90: hsl(330 0% 4%);
+
+    --accent-20: hsl(205 90% 92%);
+    --accent-30: hsl(205 90% 34%);
+    --accent-40: hsl(205 90% 40%);
+    --accent-50: hsl(205 85% 36%);
+    --accent-60: hsl(205 90% 32%);
+    --accent-70: hsl(205 95% 26%);
+    --accent-80: hsl(205 100% 22%);
+
+    --success-20: hsl(120 60% 90%);
+    --success-30: hsl(125 70% 24%);
+    --success-40: hsl(125 70% 30%);
+    --success-50: hsl(125 70% 27%);
+    --success-60: hsl(125 75% 24%);
+    --success-70: hsl(125 80% 20%);
+    --success-80: hsl(125 85% 16%);
+
+    --danger-20: hsl(355 90% 93%);
+    --danger-30: hsl(355 80% 38%);
+    --danger-40: hsl(355 75% 45%);
+    --danger-50: hsl(355 80% 40%);
+    --danger-60: hsl(355 85% 35%);
+    --danger-70: hsl(355 90% 28%);
+    --danger-80: hsl(355 95% 22%);
+
+    --warning-20: hsl(48 100% 88%);
+    --warning-30: hsl(40 95% 34%);
+    --warning-40: hsl(38 95% 34%);
+    --warning-50: hsl(40 95% 38%);
+    --warning-60: hsl(35 90% 27%);
+    --warning-70: hsl(32 90% 22%);
+    --warning-80: hsl(30 90% 17%);
+
+    --on-accent: hsl(0 0% 100%);
+    --on-danger: hsl(0 0% 100%);
+    --on-fill: hsl(0 0% 100%);
+    --shadow-color: hsl(0 0% 0% / 0.25);
+
+    --text-muted: var(--neutral-40);
+
+    --border-subtle: hsl(330 0% 80%);
+    --border: hsl(330 0% 70%);
+    --control-outline: var(--neutral-40);
+
+    --control-well: hsl(0 0% 100%);
+    --control-highlight: hsl(0 0% 100% / 0.3);
+    --slider-thumb-outline: hsl(0 0% 0% / 0.3);
+  }
+}

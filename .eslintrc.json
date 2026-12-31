@@ -1,0 +1,90 @@
+{
+  "root": true,
+  "ignorePatterns": ["!.storybook", "storybook-static"],
+  "env": {
+    "browser": true,
+    "es6": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/eslint-recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:import/recommended",
+    "plugin:import/typescript",
+    "plugin:react/recommended",
+    "plugin:prettier/recommended"
+  ],
+  "plugins": ["react", "@stylistic", "react-hooks"],
+  "settings": {
+    "react": {
+      "version": "detect"
+    }
+  },
+  "parser": "@typescript-eslint/parser",
+  "rules": {
+    "prettier/prettier": [
+      "error",
+      {
+        "endOfLine": "auto"
+      }
+    ],
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-indent": ["error", 2],
+    "import/no-named-as-default": 0,
+    "@stylistic/semi": "off",
+    "@stylistic/comma-dangle": ["error", "never"],
+    "@stylistic/object-curly-spacing": ["error", "always"],
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "warn",
+    "@typescript-eslint/no-empty-function": "off",
+    "@stylistic/indent": ["error", 2],
+    "@typescript-eslint/ban-types": "off",
+    "@typescript-eslint/no-unused-vars": "off",
+    "@typescript-eslint/ban-ts-comment": "off",
+    "@stylistic/jsx-quotes": ["error", "prefer-double"],
+    "@stylistic/jsx-newline": [
+      "error",
+      {
+        "prevent": true
+      }
+    ],
+    "@typescript-eslint/no-non-null-assertion": 0,
+    "@stylistic/object-curly-newline": [
+      "error",
+      {
+        "multiline": true,
+        "consistent": true
+      }
+    ],
+    "@stylistic/no-multiple-empty-lines": [
+      "error",
+      {
+        "max": 1,
+        "maxEOF": 0,
+        "maxBOF": 0
+      }
+    ],
+    "@stylistic/object-property-newline": ["error"],
+    "import/no-unresolved": [
+      "error",
+      {
+        "ignore": ["^storybook/", "^@storybook/", "^vite$", "^vitest/", "\\.css\\?raw$"]
+      }
+    ],
+    "no-empty": [
+      "error",
+      {
+        "allowEmptyCatch": true
+      }
+    ],
+    "@stylistic/no-trailing-spaces": "error",
+    "react/jsx-max-props-per-line": [
+      "error",
+      {
+        "maximum": 1,
+        "when": "multiline"
+      }
+    ]
+  }
+}

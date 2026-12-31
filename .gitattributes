@@ -1,0 +1,2 @@
+# The hook has to keep LF line endings to run
+.githooks/* text eol=lf
