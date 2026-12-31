@@ -4,13 +4,13 @@ Generic React components, inputs, hooks and styles, built with TypeScript, style
 
 ## Install
 
-Facet is installed from a git tag; it isn't on npm.
+Facet is installed from the tarball of a git tag; it isn't on npm.
 
 ```sh
-npm install github:christiangrothaus/facet#v1.0.0
+npm install https://github.com/christiangrothaus/facet/archive/refs/tags/v1.0.0.tar.gz
 ```
 
-npm 12 and later block git dependencies by default. Allow them for your own dependencies with `allow-git=root` in your project's `.npmrc`.
+npm 12 and later block dependencies from a URL by default. Allow them for your own dependencies with `allow-remote=root` in your project's `.npmrc`.
 
 It also needs these peer dependencies: `react`, `react-dom`, `styled-components`, `motion`, `@floating-ui/react`, `lucide-react` and `lodash`.
 

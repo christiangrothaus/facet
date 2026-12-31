@@ -1,6 +1,6 @@
 # Facet (`@christiangrothaus/facet`)
 
-Generic React components, inputs, hooks and styles that any React app could use. Apps install it from a git tag and compile its TypeScript source, so there is no build step. This repo is public. The `ui-developer` agent does the work here.
+Generic React components, inputs, hooks and styles that any React app could use. Apps install the tarball of a git tag and compile its TypeScript source, so there is no build step. This repo is public. The `ui-developer` agent does the work here.
 
 When you change something a future session needs to know (a command, convention or pitfall), update this file in the same change.
 
@@ -14,7 +14,7 @@ When you change something a future session needs to know (a command, convention 
 - Built-in text, visible or accessible, goes through `useLabels()` (`src/providers/LabelsProvider.tsx`), so an app can translate it with a `LabelsProvider`. New text needs a key in `UiLabels` and its English default, a function if it holds values. Props that set the same text win.
 - Export everything an app needs from `src/index.ts`, by name. Apps don't import from deeper paths, except `src/styles/tokens.css`.
 - A new dependency of the source goes into `peerDependencies` and `devDependencies`, not `dependencies`, and is a breaking change, because apps have to install it. The app's copy is used, so there is one of React, styled-components, motion and floating-ui: a second one breaks their hooks and contexts.
-- Never add a `prepare`, `prepack`, `build`, `preinstall`, `install` or `postinstall` script: with one of them, npm installs all dev dependencies whenever an app installs the package from git.
+- Never add a `prepare`, `prepack`, `build`, `preinstall`, `install` or `postinstall` script: with one of them, npm installs all dev dependencies when an app installs the package with a `github:` dependency.
 - Prefer constants over magic numbers (`src/constants/`). Re-export types with `export type { … }`, because apps compile one file at a time and can't tell types from values.
 - Use blank lines to make code easy to scan: between logical steps, around multi-line blocks and before a final `return` that follows other steps, but not between JSX siblings, where ESLint removes them.
 
@@ -78,7 +78,7 @@ The Visual Tests addon (Chromatic) takes a snapshot of every story except `Tests
 Apps pin a tag, so a change reaches them only after a release:
 
 1. Bump `version` in `package.json` and `package-lock.json` (`npm version <version> --no-git-tag-version`): major when an app has to change something, such as a removed export or a new required label. Always bump it, because bundlers cache packages by version.
-2. Commit, tag the commit `vX.Y.Z`, and push both.
-3. In the app, install `github:christiangrothaus/facet#vX.Y.Z`.
+2. Commit, tag the commit `vX.Y.Z`, and push both. Never move a published tag: apps lock the tarball's checksum.
+3. In the app, install `https://github.com/christiangrothaus/facet/archive/refs/tags/vX.Y.Z.tar.gz`.
 
 To try a change in an app before releasing it, run `npm link <path to this folder>` there. The app's bundler and test runner then have to resolve what this folder imports from the app's `node_modules`, or there are two copies of React.
