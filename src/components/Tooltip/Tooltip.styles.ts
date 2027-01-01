@@ -8,7 +8,7 @@ export const TooltipBubble = styled(motion.div)`
   font-size: ${theme.fontSizes.xs[0]};
   line-height: ${theme.fontSizes.xs[1]};
   overflow-wrap: anywhere;
-  background-color: ${theme.colors.neutral[10]};
+  background-color: ${theme.colors.surfaceRaised};
   border: 1px solid ${theme.colors.border};
   border-radius: ${theme.radii.md};
   box-shadow: 0 10px 25px -8px ${theme.colors.shadow};

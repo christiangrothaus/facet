@@ -41,7 +41,7 @@ export const controlBase = css`
 /** The recessed "well" surface of inputs, with hover/focus border states */
 export const wellSurface = css`
   background-color: ${theme.colors.well};
-  border: 1px solid ${theme.colors.border};
+  border: 1px solid ${theme.colors.fieldBorder};
   box-shadow: ${theme.shadows.well};
 
   &:hover:not(:disabled, [aria-disabled='true']) {
@@ -171,7 +171,7 @@ export const menuItem = css`
   ${controlDisabled}
 
   &:hover:not(:disabled, [aria-disabled='true']) {
-    background-color: ${theme.colors.neutral[20]};
+    background-color: ${theme.colors.controlHover};
   }
 
   &:active:not(:disabled, [aria-disabled='true']) {
@@ -221,10 +221,14 @@ export const keyCapShadow = css`
   box-shadow: ${theme.shadows.keyCap};
 `
 
+/** The raised frame of a section: surface fill, border, padding, shadow and focus ring */
 export const section = css`
+  background-color: ${theme.colors.surface};
   border: 1px solid ${theme.colors.borderSubtle};
   border-radius: ${theme.radii.md};
   padding: 1rem;
+  box-shadow: ${theme.shadows.surface};
+  ${focusRing(theme.shadows.surface)}
 `
 
 /** Page content gap between the page header and the content below it */
@@ -259,8 +263,8 @@ export const slider = css`
   flex-grow: 1;
   cursor: pointer;
   height: 0.5rem;
-  color: ${theme.colors.well};
-  background-color: ${theme.colors.well};
+  color: ${theme.colors.track};
+  background-color: ${theme.colors.track};
   border: 1px solid ${theme.colors.border};
   border-radius: ${theme.radii.full};
   box-shadow: ${theme.shadows.well};

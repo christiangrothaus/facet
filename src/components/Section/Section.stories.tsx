@@ -1,10 +1,12 @@
 import { Volume2Icon } from 'lucide-react'
 import { expect, fn } from 'storybook/test'
+import styled from 'styled-components'
 import preview from '../../../.storybook/preview'
 import { mountRerenderable, TEST_PARAMETERS } from '../../../.storybook/test-utils'
 import Button from '../Button'
 import Input from '../Input'
 import { Stateful } from '../../../.storybook/Stateful'
+import { section } from '../../styles'
 import { Section } from './Section'
 import { SectionSearchResults } from './SectionSearch'
 
@@ -24,6 +26,10 @@ const meta = preview.meta({
     icon: <Volume2Icon size={16} />
   }
 })
+
+const SectionStyledButton = styled.button`
+  ${section}
+`
 
 const rows = (
   <Section.RowGroup>
@@ -256,4 +262,18 @@ Tests.test('should only scroll a body that is scrollable', async ({ mount }) => 
 
   await expect(canvas.getByTestId('body')).toHaveStyle({ overflow: 'visible' })
   await expect(canvas.getByTestId('scrollable')).toHaveStyle({ overflow: 'auto' })
+})
+
+Tests.test('should show the focus ring on an element with the section mixin', async ({ mount, userEvent }) => {
+  const canvas = await mount(<SectionStyledButton>Open</SectionStyledButton>)
+  const button = canvas.getByRole('button', { name: 'Open' })
+  // The outer ring of theme.shadows.focusRing
+  const ring = '0px 0px 0px 4px'
+
+  await expect(getComputedStyle(button).boxShadow).not.toContain(ring)
+
+  await userEvent.tab()
+
+  await expect(button).toHaveFocus()
+  await expect(getComputedStyle(button).boxShadow).toContain(ring)
 })

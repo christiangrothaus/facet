@@ -227,7 +227,7 @@ const GlobalStyle = createGlobalStyle`
     ::-webkit-scrollbar-thumb {
       min-height: 2.5rem;
       min-width: 2.5rem;
-      background-color: ${theme.colors.neutral[20]};
+      background-color: ${theme.colors.border};
       background-clip: padding-box;
       border: 3px solid transparent;
       border-radius: ${theme.radii.full};

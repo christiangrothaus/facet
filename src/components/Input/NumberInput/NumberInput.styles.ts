@@ -92,7 +92,7 @@ export const StepperButton = styled.button`
   }
 
   &:hover {
-    background-color: ${theme.colors.neutral[20]};
+    background-color: ${theme.colors.controlHover};
     color: ${theme.colors.neutral[90]};
   }
 

@@ -3,8 +3,10 @@ import styled, { css } from 'styled-components'
 import { ghostControl, media, space, theme } from '../../styles'
 
 export const StyledSection = styled.section`
+  background-color: ${theme.colors.surface};
   border: 1px solid ${theme.colors.borderSubtle};
   border-radius: ${theme.radii.md};
+  box-shadow: ${theme.shadows.surface};
 `
 
 export const SectionHeader = styled.header<{ $isCollapsed: boolean }>`

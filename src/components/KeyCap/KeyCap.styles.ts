@@ -7,7 +7,7 @@ export const StyledKeyCap = styled.div`
   justify-content: center;
   padding: ${space(1)} ${space(2)};
   border-radius: ${theme.radii.sm};
-  background-color: ${theme.colors.neutral[20]};
+  background-color: ${theme.colors.controlRaised};
   color: ${theme.colors.neutral[80]};
   font-size: ${theme.fontSizes.sm[0]};
   line-height: ${theme.fontSizes.sm[1]};

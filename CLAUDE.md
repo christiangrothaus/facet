@@ -1,6 +1,6 @@
 # Facet (`@christiangrothaus/facet`)
 
-Generic React components, inputs, hooks and styles that any React app could use. Apps install the tarball of a git tag and compile its TypeScript source, so there is no build step. This repo is public. The `ui-developer` agent does the work here.
+Generic React components, inputs, hooks and styles that any React app could use. Apps install the tarball of a git tag and compile its TypeScript source, so there is no build step. This repo is public. The `ui-developer` agent does the work here. After a non-trivial change, run the `code-reviewer` agent on the diff, pass its findings back to the agent that made the change, and review the fixes again. Stop when no critical or important findings are left, or after two rounds of fixes, and report what is still open.
 
 When you change something a future session needs to know (a command, convention or pitfall), update this file in the same change.
 
@@ -21,8 +21,12 @@ When you change something a future session needs to know (a command, convention 
 ## Styles
 
 - styled-components, with styles in a sibling `Component.styles.ts`. Use `theme`, `space()` (`space(4) === '1rem'`), the mixins and the media queries of `src/styles/`, `$`-prefixed props for style-only props, `motion/react` for animation (not CSS `@keyframes`) and `lucide-react` icons.
-- Quiet text and placeholders use `theme.colors.textMuted` (`neutral[60]` on a neutral-20 surface), not `neutral[40]`, which is too dim to read in dark mode.
-- Colored fills with text or icons use step 40, and step 30 on hover (white on step 50 is too weak). Accent, danger and warning text uses step 60. Unchecked boxes and tracks use `uncheckedSurface`, whose outline (`controlOutline`) is stronger than the `border` of text fields.
+- Quiet text and placeholders use `theme.colors.textMuted` (`neutral[60]` on a neutral-20 fill), not `neutral[40]`, which is too dim to read in dark mode.
+- Anything raised uses a role token, never `neutral[10]`/`[20]`: in the light palette those are darker than the page, so they are only hover and pressed fills. Each token's comment in `theme.ts` says what it is for:
+  - Surfaces: `surface` (cards, sections), `surfaceRaised` (popovers, tooltips, notifications), `surfaceDialog` and `surfaceMenu`, with `theme.shadows.surface`/`popover`/`dialog`/`menu`.
+  - Controls: `controlRaised` and `controlRaisedHover` with `theme.shadows.raised`, `controlHover` for the hover of flat controls and menu rows, `track` for the groove of tabs and sliders.
+- A shadow variable in `tokens.css` holds a complete shadow. An empty one is `0 0 transparent`, because `none` is invalid in a list of shadows.
+- Colored fills with text or icons use step 40, and step 30 on hover (white on step 50 is too weak). Accent, danger and warning text uses step 60. Unchecked boxes and tracks use `uncheckedSurface`, whose outline (`controlOutline`) is stronger than the `fieldBorder` of text fields, which in the light palette is stronger than `border`.
 - Focus rings (`focusRing`, `theme.shadows.focusRing`/`focusGlow`) draw outside the element, so any `overflow` other than `visible` on an ancestor clips them at its edges. `Tabs.Tab` sets `overflow: auto`: for content with inputs against its edges, an app renders `<Tabs>` without children and draws the selected panel itself. Apply `focusGlowRoom` only to the scroll container itself; on a child, its negative margin adds scrollbars.
 - `src/styles/tokens.css` holds the color variables for both palettes, and `theme.ts` references them. An app imports the CSS once and renders `StyleProvider`.
 - Components import the static `theme`, so passing an extended `theme` to `StyleProvider` only affects the app's own styles. Tokens only one app needs belong in that app's theme.

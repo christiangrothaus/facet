@@ -30,7 +30,7 @@ export const StyledTabLinks = styled(motion.div)`
   gap: ${space(1)};
   width: 100%;
   padding: ${space(1)};
-  background-color: ${theme.colors.well};
+  background-color: ${theme.colors.track};
   border: 1px solid ${theme.colors.border};
   border-radius: ${theme.radii.md};
   box-shadow: ${theme.shadows.well};
@@ -52,7 +52,7 @@ export const TabIndicator = styled(motion.div)<{ $isMainVariant: boolean }>`
           background-color: ${theme.colors.accent[40]};
         `
       : css`
-          background-color: ${theme.colors.neutral[20]};
+          background-color: ${theme.colors.controlRaised};
           border-color: ${theme.colors.border};
         `}
 `

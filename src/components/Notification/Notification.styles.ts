@@ -11,7 +11,7 @@ const CLOSE_BUTTON_SIZE = '1.75rem'
 const MAX_MESSAGE_LINES = 4
 
 /** The danger colors mixed into opaque ones, so that nothing behind the notification shows through */
-const ERROR_SURFACE = `color-mix(in oklab, ${theme.colors.danger[20]} 60%, ${theme.colors.neutral[10]})`
+const ERROR_SURFACE = `color-mix(in oklab, ${theme.colors.danger[20]} 60%, ${theme.colors.surfaceRaised})`
 const ERROR_TEXT = `color-mix(in oklab, ${theme.colors.danger[80]} 60%, ${theme.colors.neutral[90]})`
 
 const TYPE_STYLES: Record<NotificationType, ReturnType<typeof css>> = {
@@ -19,7 +19,7 @@ const TYPE_STYLES: Record<NotificationType, ReturnType<typeof css>> = {
     --notification-icon: ${theme.colors.success[60]};
     --notification-action: ${theme.colors.accent[60]};
     color: ${theme.colors.neutral[90]};
-    background-color: ${theme.colors.neutral[10]};
+    background-color: ${theme.colors.surfaceRaised};
     border-color: ${theme.colors.neutral[30]};
   `,
   error: css`

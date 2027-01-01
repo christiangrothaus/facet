@@ -58,10 +58,10 @@ export const ColorTrigger = styled.button<{ $isOpen: boolean }>`
 
 export const PickerPopover = styled(motion.div)`
   padding: ${space(3)};
-  background-color: ${theme.colors.neutral[10]};
+  background-color: ${theme.colors.surfaceRaised};
   border: 1px solid ${theme.colors.border};
   border-radius: ${theme.radii.lg};
-  box-shadow: 0 25px 50px -12px ${theme.colors.shadow};
+  box-shadow: ${theme.shadows.popover};
 `
 
 export const PickerPanel = styled.div`
@@ -196,11 +196,11 @@ export const CopyButton = styled.button<{ $isCopied: boolean }>`
   ${buttonBase}
   ${squareControl}
   border-color: ${theme.colors.border};
-  background-color: ${theme.colors.neutral[20]};
+  background-color: ${theme.colors.controlRaised};
   color: ${({ $isCopied }) => ($isCopied ? theme.colors.success[50] : theme.colors.neutral[60])};
 
   &:hover {
-    background-color: ${theme.colors.neutral[30]};
+    background-color: ${theme.colors.controlRaisedHover};
     color: ${({ $isCopied }) => ($isCopied ? theme.colors.success[50] : theme.colors.neutral[80])};
   }
 `
@@ -229,7 +229,7 @@ export const PresetSwatch = styled.button<{ $isSelected: boolean }>`
     $isSelected &&
     css`
       box-shadow:
-        0 0 0 2px ${theme.colors.neutral[10]},
+        0 0 0 2px ${theme.colors.surfaceRaised},
         0 0 0 4px ${theme.colors.accent[40]};
     `}
 `

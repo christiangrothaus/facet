@@ -36,7 +36,13 @@ export const StyledNotice = styled.div<{
   padding: ${space(2)} ${space(3)};
   border: 1px solid ${({ $variant }) => alpha(VARIANT_COLORS[$variant].tint, 35)};
   border-radius: ${theme.radii.md};
-  background-color: ${({ $variant }) => alpha(VARIANT_COLORS[$variant].tint, 10)};
+  /* The tint lies on the surface color, so that a gray page doesn't dull it */
+  background-color: ${theme.colors.surface};
+  background-image: ${({ $variant }) => {
+    const tint = alpha(VARIANT_COLORS[$variant].tint, 10)
+
+    return `linear-gradient(${tint}, ${tint})`
+  }};
   color: ${({ $variant }) => VARIANT_COLORS[$variant].text};
   font-size: ${theme.fontSizes.xs[0]};
   line-height: ${theme.fontSizes.xs[1]};

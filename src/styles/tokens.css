@@ -59,41 +59,68 @@
   --border: var(--neutral-20);
   /* Semantic: outline of unchecked boxes and tracks, whose edge is all that shows them */
   --control-outline: var(--neutral-50);
+  /* Semantic: border of text, number and select fields */
+  --field-border: var(--border);
 
   /* Semantic: recessed control background (control-well) and the light top edge of raised controls */
   --control-well: hsl(330 0% 7%);
   --control-highlight: hsl(0 0% 100% / 0.08);
   /* Outline around the slider thumb's light ring; not needed on the dark palette, where the ring stands out */
   --slider-thumb-outline: transparent;
+
+  /* Semantic: raised surfaces. Cards and sections (surface), floating ones (raised), dialogs, context menus,
+     and what covers the page behind a dialog (backdrop) */
+  --surface: transparent;
+  --surface-raised: var(--neutral-10);
+  --surface-dialog: var(--neutral-0);
+  --surface-menu: color-mix(in oklab, var(--neutral-0) 70%, transparent);
+  --backdrop: var(--neutral-0);
+
+  /* Semantic: raised controls and their hover, the hover fill of flat controls and menu rows (control-hover),
+     and the groove of tabs and sliders (control-track) */
+  --control-raised: var(--neutral-20);
+  --control-raised-hover: var(--neutral-30);
+  --control-hover: var(--neutral-20);
+  --control-track: var(--control-well);
+
+  /* Complete shadows. An empty one is 0 0 transparent, because none is invalid in a list of shadows */
+  --shadow-raised: 0 1px 2px 0 var(--shadow-color);
+  --shadow-well: inset 0 1px 2px 0 var(--shadow-color);
+  --shadow-key-cap: 0 2px 0 0 var(--accent-40);
+  --shadow-surface: 0 0 transparent;
+  --shadow-popover: 0 25px 50px -12px var(--shadow-color);
+  --shadow-menu: 0 0 transparent;
+  --shadow-dialog: 0 0 transparent;
 }
 
 /*
- * Light palette. Hand-tuned rather than mirrored, because some steps play the same role in both themes:
- * - neutral 0-30 are surfaces/borders and 40-90 are text, so 40+ must read on a light background
- * - surface steps are spaced wider than in dark mode: equal contrast ratios look much flatter at the
- *   light end, and 40 stays dark enough for ~4.5:1 on neutral-10 (inputs, cards)
- * - borders get their own darker tokens, since a neutral-10 line on neutral-0 practically vanishes
+ * Light palette. Hand-tuned rather than mirrored, because some steps play another role than in dark mode:
+ * - neutral 0 is the page, a cool light gray. 10-30 are only hover and pressed fills, not surfaces: darker than
+ *   the page, they would look sunken
+ * - raised surfaces and controls are white with a soft shadow, and get it from the surface and control tokens
+ * - neutral 40-90 are text, and 40 stays dark enough for ~4.5:1 on neutral-10
+ * - borders get their own tokens, tuned to show on both the page and white
  * - for colors, 20 is a pale tint background; 30 is the hover/border shade of a 40 fill; 40 is the main
- *   fill and is also used as text, so it stays dark enough for ~4.5:1 on white; 50+ are text shades
+ *   fill, and as text or an icon only reaches ~4.5:1 on white; 50+ are text shades, and text on the page uses 60
  */
 @media (prefers-color-scheme: light) {
   :root {
-    --neutral-0: hsl(330 0% 98%);
-    --neutral-10: hsl(330 0% 91%);
-    --neutral-20: hsl(330 0% 81%);
-    --neutral-30: hsl(330 0% 69%);
-    --neutral-40: hsl(330 0% 40%);
-    --neutral-50: hsl(330 0% 32%);
-    --neutral-60: hsl(330 0% 25%);
-    --neutral-70: hsl(330 0% 18%);
-    --neutral-80: hsl(330 0% 10%);
-    --neutral-90: hsl(330 0% 4%);
+    --neutral-0: hsl(220 18% 95.5%);
+    --neutral-10: hsl(220 15% 91%);
+    --neutral-20: hsl(220 15% 86%);
+    --neutral-30: hsl(220 15% 74%);
+    --neutral-40: hsl(220 10% 39%);
+    --neutral-50: hsl(220 10% 35%);
+    --neutral-60: hsl(220 10% 31%);
+    --neutral-70: hsl(220 15% 20%);
+    --neutral-80: hsl(220 15% 12%);
+    --neutral-90: hsl(220 15% 7%);
 
-    --accent-20: hsl(205 90% 92%);
-    --accent-30: hsl(205 90% 34%);
+    --accent-20: hsl(205 90% 94%);
+    --accent-30: hsl(205 90% 33%);
     --accent-40: hsl(205 90% 40%);
     --accent-50: hsl(205 85% 36%);
-    --accent-60: hsl(205 90% 32%);
+    --accent-60: hsl(205 90% 34%);
     --accent-70: hsl(205 95% 26%);
     --accent-80: hsl(205 100% 22%);
 
@@ -101,39 +128,61 @@
     --success-30: hsl(125 70% 24%);
     --success-40: hsl(125 70% 30%);
     --success-50: hsl(125 70% 27%);
-    --success-60: hsl(125 75% 24%);
+    --success-60: hsl(125 75% 26%);
     --success-70: hsl(125 80% 20%);
     --success-80: hsl(125 85% 16%);
 
-    --danger-20: hsl(355 90% 93%);
+    --danger-20: hsl(355 80% 96%);
     --danger-30: hsl(355 80% 38%);
     --danger-40: hsl(355 75% 45%);
     --danger-50: hsl(355 80% 40%);
-    --danger-60: hsl(355 85% 35%);
+    --danger-60: hsl(355 80% 38%);
     --danger-70: hsl(355 90% 28%);
     --danger-80: hsl(355 95% 22%);
 
-    --warning-20: hsl(48 100% 88%);
+    --warning-20: hsl(45 95% 92%);
     --warning-30: hsl(40 95% 34%);
     --warning-40: hsl(38 95% 34%);
     --warning-50: hsl(40 95% 38%);
-    --warning-60: hsl(35 90% 27%);
+    --warning-60: hsl(32 95% 28%);
     --warning-70: hsl(32 90% 22%);
     --warning-80: hsl(30 90% 17%);
 
     --on-accent: hsl(0 0% 100%);
     --on-danger: hsl(0 0% 100%);
     --on-fill: hsl(0 0% 100%);
-    --shadow-color: hsl(0 0% 0% / 0.25);
+    --shadow-color: hsl(220 40% 15% / 0.24);
 
     --text-muted: var(--neutral-40);
 
-    --border-subtle: hsl(330 0% 80%);
-    --border: hsl(330 0% 70%);
-    --control-outline: var(--neutral-40);
+    --border-subtle: hsl(220 15% 89%);
+    --border: hsl(220 15% 82%);
+    --control-outline: hsl(220 9% 50%);
+    /* Darker than border, because it is all that marks an empty field on a white surface */
+    --field-border: hsl(220 15% 64%);
 
     --control-well: hsl(0 0% 100%);
-    --control-highlight: hsl(0 0% 100% / 0.3);
-    --slider-thumb-outline: hsl(0 0% 0% / 0.3);
+    --control-highlight: transparent;
+    --slider-thumb-outline: hsl(0 0% 0% / 0.22);
+
+    --surface: hsl(0 0% 100%);
+    --surface-raised: hsl(0 0% 100%);
+    --surface-dialog: hsl(0 0% 100%);
+    --surface-menu: hsl(0 0% 100%);
+    --backdrop: hsl(220 35% 12% / 0.9);
+
+    --control-raised: hsl(0 0% 100%);
+    --control-raised-hover: hsl(220 15% 94%);
+    --control-hover: var(--neutral-10);
+    --control-track: hsl(220 15% 89.5%);
+
+    --shadow-raised: 0 1px 2px 0 hsl(220 40% 15% / 0.12);
+    --shadow-well: inset 0 1px 1px 0 hsl(220 40% 15% / 0.06);
+    /* The border makes a white key show on a white surface */
+    --shadow-key-cap: 0 2px 0 0 var(--accent-40), 0 0 0 1px var(--border);
+    --shadow-surface: 0 1px 2px 0 hsl(220 40% 15% / 0.05);
+    --shadow-popover: 0 12px 32px -8px hsl(220 40% 15% / 0.24), 0 2px 6px -2px hsl(220 40% 15% / 0.12);
+    --shadow-menu: var(--shadow-popover);
+    --shadow-dialog: 0 24px 64px -12px hsl(220 40% 15% / 0.4);
   }
 }

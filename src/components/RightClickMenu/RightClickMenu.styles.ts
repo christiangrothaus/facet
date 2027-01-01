@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import styled from 'styled-components'
-import { alpha, space, theme } from '../../styles'
+import { focusRing, space, theme } from '../../styles'
 
 export const StyledRightClickMenu = styled(motion.div)`
   position: fixed;
@@ -8,9 +8,11 @@ export const StyledRightClickMenu = styled(motion.div)`
   flex-direction: column;
   gap: ${space(0.5)};
   padding: ${space(1)};
-  background-color: ${alpha(theme.colors.neutral[0], 70)};
+  background-color: ${theme.colors.surfaceMenu};
   border: 1px solid ${theme.colors.border};
   border-radius: ${theme.radii.md};
+  box-shadow: ${theme.shadows.menu};
+  ${focusRing(theme.shadows.menu)}
   backdrop-filter: blur(8px);
   z-index: ${theme.zIndices.rightClickMenu};
 `

@@ -5,7 +5,7 @@ export const DropdownPopover = styled.div`
   overflow: hidden;
   border: 1px solid ${theme.colors.border};
   border-radius: ${theme.radii.md};
-  box-shadow: 0 25px 50px -12px ${theme.colors.shadow};
+  box-shadow: ${theme.shadows.popover};
 `
 
 // Shared by every dropdown menu (action menus, filters, select options)
@@ -16,5 +16,5 @@ export const DropdownContent = styled.div`
   max-height: 20rem;
   overflow-y: auto;
   padding: ${space(1)};
-  background-color: ${theme.colors.neutral[10]};
+  background-color: ${theme.colors.surfaceRaised};
 `

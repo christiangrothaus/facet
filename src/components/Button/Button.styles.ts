@@ -34,17 +34,17 @@ const variantStyles: Record<Variants, ReturnType<typeof css>> = {
     `)}
   `,
   secondary: css`
-    background-color: ${theme.colors.neutral[20]};
+    background-color: ${theme.colors.controlRaised};
     border-color: ${theme.colors.border};
     ${hover(css`
-      background-color: ${theme.colors.neutral[30]};
+      background-color: ${theme.colors.controlRaisedHover};
     `)}
   `,
   ghost: css`
     background-color: transparent;
     ${flat}
     ${hover(css`
-      background-color: ${theme.colors.neutral[20]};
+      background-color: ${theme.colors.controlHover};
     `)}
   `,
   outline: css`

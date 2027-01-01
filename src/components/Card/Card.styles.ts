@@ -8,8 +8,10 @@ export const StyledCard = styled.div`
   gap: ${space(2)};
   min-width: 0;
   padding: ${space(4)};
+  background-color: ${theme.colors.surface};
   border: 1px solid ${theme.colors.borderSubtle};
   border-radius: ${theme.radii.md};
+  box-shadow: ${theme.shadows.surface};
 `
 
 export const CardHeader = styled.div`

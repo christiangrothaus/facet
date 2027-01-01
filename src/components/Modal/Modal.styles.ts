@@ -4,7 +4,7 @@ import { absoluteCenter, absoluteFill, SCROLLBAR_SIZE, space, theme } from '../.
 
 export const ModalBackdrop = styled(motion.div)`
   ${absoluteFill}
-  background-color: ${theme.colors.neutral[0]};
+  background-color: ${theme.colors.backdrop};
   z-index: ${theme.zIndices.modal};
 `
 
@@ -15,14 +15,15 @@ export const ModalDialog = styled(motion.div)`
   overflow: hidden;
   width: 37.5rem;
   max-height: 80%;
-  background-color: ${theme.colors.neutral[0]};
+  background-color: ${theme.colors.surfaceDialog};
   border: 1px solid ${theme.colors.border};
   border-radius: ${theme.radii.lg};
+  box-shadow: ${theme.shadows.dialog};
   z-index: ${theme.zIndices.modal};
 
-  /* It only takes the focus as a starting point for Tab */
+  /* It only takes the focus as a starting point for Tab, so it shows no ring */
   &:focus-visible {
-    box-shadow: none;
+    box-shadow: ${theme.shadows.dialog};
   }
 `
 
