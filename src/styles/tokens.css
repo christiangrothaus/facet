@@ -1,17 +1,20 @@
 /* Color tokens, which the theme (theme.ts) references. An app has to import this file once. */
 
-/* Dark palette (default). The light palette below follows prefers-color-scheme. */
+/*
+ * Dark palette (default): blue-tinted grays. Surfaces are lighter than the page (neutral 0), from cards over dialogs to
+ * popovers, and wells are darker than it. The light palette below follows prefers-color-scheme.
+ */
 :root {
-  --neutral-0: hsl(330 0% 4%);
-  --neutral-10: hsl(330 0% 12%);
-  --neutral-20: hsl(330 0% 20%);
-  --neutral-30: hsl(330 0% 30%);
-  --neutral-40: hsl(330 0% 40%);
-  --neutral-50: hsl(330 0% 50%);
-  --neutral-60: hsl(330 0% 62%);
-  --neutral-70: hsl(330 0% 74%);
-  --neutral-80: hsl(330 0% 86%);
-  --neutral-90: hsl(330 0% 97%);
+  --neutral-0: hsl(218 30% 7%);
+  --neutral-10: hsl(217 23% 17%);
+  --neutral-20: hsl(217 21% 21%);
+  --neutral-30: hsl(216 17% 30%);
+  --neutral-40: hsl(216 14% 45%);
+  --neutral-50: hsl(216 13% 61%);
+  --neutral-60: hsl(216 15% 68%);
+  --neutral-70: hsl(215 19% 77%);
+  --neutral-80: hsl(214 26% 89%);
+  --neutral-90: hsl(210 40% 97%);
 
   --accent-20: hsl(205 100% 20%);
   --accent-30: hsl(205 95% 30%);
@@ -21,19 +24,19 @@
   --accent-70: hsl(205 95% 70%);
   --accent-80: hsl(205 100% 80%);
 
-  --success-20: hsl(110 90% 20%);
-  --success-30: hsl(110 85% 30%);
-  --success-40: hsl(110 80% 40%);
-  --success-50: hsl(110 80% 50%);
-  --success-60: hsl(110 80% 60%);
-  --success-70: hsl(110 85% 70%);
-  --success-80: hsl(110 90% 80%);
+  --success-20: hsl(140 70% 18%);
+  --success-30: hsl(140 65% 30%);
+  --success-40: hsl(140 60% 42%);
+  --success-50: hsl(140 60% 50%);
+  --success-60: hsl(140 60% 58%);
+  --success-70: hsl(140 65% 70%);
+  --success-80: hsl(140 70% 82%);
 
   --danger-20: hsl(355 100% 20%);
   --danger-30: hsl(355 95% 30%);
   --danger-40: hsl(355 90% 40%);
   --danger-50: hsl(355 90% 50%);
-  --danger-60: hsl(355 90% 62%);
+  --danger-60: hsl(355 90% 65%);
   --danger-70: hsl(355 95% 70%);
   --danger-80: hsl(355 100% 80%);
 
@@ -48,49 +51,49 @@
   /* Semantic: content on filled buttons/badges (on-accent/on-danger), on filled controls (on-fill), and drop shadows */
   --on-accent: hsl(0 0% 100%);
   --on-danger: hsl(0 0% 100%);
-  --on-fill: var(--neutral-80);
-  --shadow-color: var(--neutral-0);
+  --on-fill: var(--neutral-90);
+  --shadow-color: hsl(222 50% 2% / 0.6);
 
-  /* Semantic: quiet text (placeholders, units, hints), at least 4.5:1 on neutral 0/10 and wells */
+  /* Semantic: quiet text (placeholders, units, hints), at least 4.5:1 on the page, surfaces and wells */
   --text-muted: var(--neutral-60);
 
   /* Semantic: dividers/section outlines (border-subtle) and control/card outlines (border) */
-  --border-subtle: var(--neutral-10);
-  --border: var(--neutral-20);
+  --border-subtle: hsl(217 20% 18%);
+  --border: hsl(216 18% 25.5%);
   /* Semantic: outline of unchecked boxes and tracks, whose edge is all that shows them */
-  --control-outline: var(--neutral-50);
+  --control-outline: hsl(216 12% 52%);
   /* Semantic: border of text, number and select fields */
-  --field-border: var(--border);
+  --field-border: hsl(216 16% 32%);
 
   /* Semantic: recessed control background (control-well) and the light top edge of raised controls */
-  --control-well: hsl(330 0% 7%);
-  --control-highlight: hsl(0 0% 100% / 0.08);
+  --control-well: hsl(219 32% 6%);
+  --control-highlight: hsl(210 100% 92% / 0.07);
   /* Outline around the slider thumb's light ring; not needed on the dark palette, where the ring stands out */
   --slider-thumb-outline: transparent;
 
   /* Semantic: raised surfaces. Cards and sections (surface), floating ones (raised), dialogs, context menus,
-     and what covers the page behind a dialog (backdrop) */
-  --surface: transparent;
-  --surface-raised: var(--neutral-10);
-  --surface-dialog: var(--neutral-0);
-  --surface-menu: color-mix(in oklab, var(--neutral-0) 70%, transparent);
-  --backdrop: var(--neutral-0);
+     and what covers the page behind a dialog (backdrop), which Modal fades to 50% */
+  --surface: hsl(217 26% 11.5%);
+  --surface-raised: hsl(217 24% 14.5%);
+  --surface-dialog: hsl(217 25% 13%);
+  --surface-menu: var(--surface-raised);
+  --backdrop: hsl(222 50% 2%);
 
   /* Semantic: raised controls and their hover, the hover fill of flat controls and menu rows (control-hover),
      and the groove of tabs and sliders (control-track) */
-  --control-raised: var(--neutral-20);
-  --control-raised-hover: var(--neutral-30);
+  --control-raised: hsl(217 21% 20.5%);
+  --control-raised-hover: hsl(217 19% 25.5%);
   --control-hover: var(--neutral-20);
-  --control-track: var(--control-well);
+  --control-track: hsl(219 32% 5.5%);
 
   /* Complete shadows. An empty one is 0 0 transparent, because none is invalid in a list of shadows */
-  --shadow-raised: 0 1px 2px 0 var(--shadow-color);
-  --shadow-well: inset 0 1px 2px 0 var(--shadow-color);
+  --shadow-raised: 0 1px 2px 0 hsl(222 50% 2% / 0.5);
+  --shadow-well: inset 0 1px 2px 0 hsl(222 50% 2% / 0.45);
   --shadow-key-cap: 0 2px 0 0 var(--accent-40);
-  --shadow-surface: 0 0 transparent;
-  --shadow-popover: 0 25px 50px -12px var(--shadow-color);
-  --shadow-menu: 0 0 transparent;
-  --shadow-dialog: 0 0 transparent;
+  --shadow-surface: 0 1px 2px 0 hsl(222 50% 2% / 0.35);
+  --shadow-popover: 0 16px 40px -8px hsl(222 50% 2% / 0.7), 0 2px 8px -2px hsl(222 50% 2% / 0.5);
+  --shadow-menu: var(--shadow-popover);
+  --shadow-dialog: 0 24px 64px -12px hsl(222 50% 2% / 0.85);
 }
 
 /*
